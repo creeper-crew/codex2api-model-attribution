@@ -1,0 +1,10 @@
+# Third-party components
+
+- Model attribution and challenge generation: [Ikaleio/lm-detector](https://github.com/Ikaleio/lm-detector), MIT. Go module pinned to `v0.2.1-0.20261127104343-643587185bf9` (commit `643587185bf9c54b0c94ec6b2bed600f764177ec`). Its original LICENSE accompanies the reference data package and remains in the Go module dependency.
+- C ABI layout and integration protocol based on [router-for-me/CLIProxyAPI v8.0.29](https://github.com/router-for-me/CLIProxyAPI/tree/v8.0.29), MIT. This plugin does not include the CPA application or other CPA plugins.
+- SQLite through modernc.org/sqlite, BSD-3-Clause; dependency LICENSE files are included in the release notices directory.
+- github.com/klauspost/compress, BSD-3-Clause; gopkg.in/yaml.v3, MIT/Apache-2.0. Other transitive dependency licenses are included in the release.
+
+FAswitch was inspected to understand its detection workflow. No proprietary FAswitch code, UI, or binaries are included. The ciallo → wait → fingerprint workflow is independently implemented; its broader reference bank and scoring are from lm-detector.
+
+The optional console adapter is an original integration patch for james-6-23/codex2api. The upstream application, frontend, branding, account data and credentials are not redistributed.

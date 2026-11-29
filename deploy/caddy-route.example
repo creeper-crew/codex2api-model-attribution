@@ -1,0 +1,17 @@
+# Insert inside the existing console's prefix-stripping route, before its
+# ordinary admin API handler. Preserve all existing authentication and routes.
+handle /api/admin/model-attribution/* {
+    reverse_proxy 127.0.0.1:13009 {
+        header_up -Cookie
+        header_up -X-Admin-Key
+        header_down -Set-Cookie
+    }
+}
+handle /model-attribution/ui {
+    reverse_proxy 127.0.0.1:13009 {
+        header_up -Cookie
+        header_up -Authorization
+        header_up -X-Admin-Key
+        header_down -Set-Cookie
+    }
+}

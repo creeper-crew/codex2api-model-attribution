@@ -1,0 +1,24 @@
+[Unit]
+Description=Codex2API model attribution, schedules and history
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=codex-attribution
+Group=codex-attribution
+UMask=0077
+EnvironmentFile=/etc/codex2api-model-attribution/service.env
+ExecStart=/opt/codex2api-model-attribution/codex2api-model-attribution --listen 127.0.0.1:13009 --upstream http://127.0.0.1:3007 --data-dir /var/lib/codex2api-model-attribution --bank-dir /opt/codex2api-model-attribution/reference
+Restart=on-failure
+RestartSec=3
+StateDirectory=codex2api-model-attribution
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
